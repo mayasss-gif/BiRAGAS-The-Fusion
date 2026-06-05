@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070F">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>BiRAGAS · The Fusion · The Agentic AI Era of Drug Discovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070F;--ink:#EAF0FF;--mut:#9AA8CC;--red:#E63946;--cyan:#19C3B2;--blue:#4C8DFF;--gold:#FFD466}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;overflow:hidden}
+#fx{position:fixed;inset:0;z-index:0}
+.stage{position:fixed;inset:0;z-index:2}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vw;opacity:0;visibility:hidden;transition:opacity .9s ease, visibility .9s;pointer-events:none}
+.scene.active{opacity:1;visibility:visible}
+.kick{font-family:"DM Mono",monospace;font-size:clamp(11px,1.1vw,15px);letter-spacing:0.42em;text-transform:uppercase;color:var(--red);margin-bottom:24px;opacity:0;transform:translateY(14px)}
+.scene.active .kick{animation:fadeUp .8s .15s forwards}
+h1{font-family:"Fraunces";font-weight:600;font-style:italic;line-height:0.96;letter-spacing:-0.03em}
+.big{font-size:clamp(60px,12vw,200px)}
+.mid{font-size:clamp(40px,7.5vw,120px)}
+.glow{text-shadow:0 0 60px rgba(230,57,70,.45),0 0 120px rgba(76,141,255,.25)}
+.sub{font-family:"Fraunces";font-style:italic;font-weight:400;font-size:clamp(20px,2.6vw,40px);color:#C9D4F2;max-width:1100px;margin-top:22px;opacity:0;transform:translateY(16px)}
+.scene.active .sub{animation:fadeUp 1s .5s forwards}
+.tiny{font-family:"DM Mono",monospace;font-size:clamp(11px,1vw,14px);letter-spacing:0.3em;text-transform:uppercase;color:var(--mut);margin-top:34px;opacity:0}
+.scene.active .tiny{animation:fadeUp 1s .9s forwards}
+.reveal{opacity:0;transform:translateY(26px) scale(.97)}
+.scene.active .reveal{animation:revIn 1.1s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.accent{color:var(--red)}.acc2{color:var(--cyan)}.acc3{color:var(--blue)}.acc4{color:var(--gold)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes revIn{to{opacity:1;transform:none}}
+@keyframes blurIn{from{opacity:0;filter:blur(22px);letter-spacing:.2em}to{opacity:1;filter:blur(0)}}
+.scene.active h1.blur{animation:blurIn 1.3s .1s ease forwards}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1500px;width:100%;margin-top:18px}
+.pillar{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--c,var(--red));border-radius:12px;padding:30px 22px;text-align:left;opacity:0;transform:translateY(30px)}
+.scene.active .pillar{animation:revIn .9s forwards}
+.scene.active .pillar:nth-child(1){animation-delay:.3s}.scene.active .pillar:nth-child(2){animation-delay:.6s}
+.scene.active .pillar:nth-child(3){animation-delay:.9s}.scene.active .pillar:nth-child(4){animation-delay:1.2s}
+.pillar .pn{font-family:"Fraunces";font-style:italic;font-weight:800;font-size:46px;color:var(--c,var(--red));line-height:1}
+.pillar .pt{font-family:"DM Mono";font-size:14px;letter-spacing:0.14em;text-transform:uppercase;margin:12px 0 8px}
+.pillar .pd{font-family:"Inter";font-weight:300;font-size:17px;color:var(--mut);line-height:1.45}
+/* stat grid */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 50px;max-width:1300px;margin-top:24px}
+.stat .v{font-family:"Fraunces";font-style:italic;font-weight:800;font-size:clamp(40px,6vw,86px);color:var(--gold);line-height:1;text-shadow:0 0 40px rgba(255,212,102,.3)}
+.stat .l{font-family:"DM Mono";font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.row{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.bigstat{text-align:center}
+.bigstat .v{font-family:"Fraunces";font-style:italic;font-weight:800;font-size:clamp(46px,8vw,120px);line-height:1}
+.bigstat .l{font-family:"DM Mono";font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+.arrow{font-size:clamp(34px,5vw,64px);color:var(--red)}
+/* funnel */
+.funnel{display:flex;align-items:center;gap:clamp(20px,4vw,70px);flex-wrap:wrap;justify-content:center}
+/* progress + begin + controls */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--blue));width:0;z-index:6;transition:width .25s linear}
+#begin{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 45%,#0B1024,#05070F);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:6vw}
+#begin .bt{font-family:"Fraunces";font-style:italic;font-weight:700;font-size:clamp(48px,9vw,120px);letter-spacing:-0.03em}
+#begin .bs{font-family:"Fraunces";font-style:italic;font-size:clamp(18px,2.4vw,34px);color:#C9D4F2;margin:14px 0 40px}
+#begin button{font-family:"DM Mono";font-size:15px;letter-spacing:0.2em;text-transform:uppercase;color:#fff;background:var(--red);border:0;border-radius:50px;padding:18px 40px;cursor:pointer;box-shadow:0 10px 40px rgba(230,57,70,.4);transition:transform .15s}
+#begin button:hover{transform:scale(1.05)}
+#begin .hint{font-family:"DM Mono";font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--mut);margin-top:26px}
+.brandtag{position:fixed;bottom:18px;left:0;right:0;text-align:center;z-index:5;font-family:"DM Mono";font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(154,168,204,.5)}
+.foot-links{position:fixed;bottom:26px;left:0;right:0;display:flex;gap:16px;justify-content:center;z-index:7}
+.foot-links a{font-family:"DM Mono";font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:30px;transition:all .16s;opacity:0}
+.scene.active .foot-links a{animation:fadeUp .8s 1.2s forwards}
+.foot-links a:hover{background:var(--red);border-color:var(--red)}
+#replay{position:fixed;top:18px;right:20px;z-index:8;font-family:"DM Mono";font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:30px;cursor:pointer;display:none}
+@media(max-width:760px){.pillars{grid-template-columns:1fr 1fr;gap:14px}.stats{grid-template-columns:1fr 1fr;gap:22px}.pillar{padding:18px 16px}.pillar .pn{font-size:34px}}
+</style></head>
+<body>
+<canvas id="fx"></canvas>
+<div id="prog"></div>
+<div id="replay" onclick="start()">↻ Replay</div>
+
+<div class="stage" id="stage">
+  <!-- 0 TITLE -->
+  <section class="scene" id="s0">
+    <div class="kick">Ayass BioScience · MMXXVI</div>
+    <h1 class="big glow blur">BiRAGAS<span class="accent">.</span></h1>
+    <div class="sub">The agentic <span class="acc3">AI</span> era of drug discovery.</div>
+    <div class="tiny">An animated briefing · the fusion engine</div>
+  </section>
+  <!-- 1 PROBLEM -->
+  <section class="scene" id="s1">
+    <div class="kick">The old way is failing</div>
+    <h1 class="big"><span class="accent">9 in 10</span> drugs fail.</h1>
+    <div class="sub">Slow. Blind. Brutally expensive. And most AI only sees <em>patterns</em> — never the cause.</div>
+  </section>
+  <!-- 2 SHIFT -->
+  <section class="scene" id="s2">
+    <div class="kick">The shift</div>
+    <h1 class="big glow">Cause,<br><span class="accent">not coincidence.</span></h1>
+    <div class="sub">BiRAGAS asks what truly <em>causes</em> a disease — then proves it.</div>
+  </section>
+  <!-- 3 FUSION HERO (canvas) -->
+  <section class="scene" id="s3">
+    <div class="kick" style="position:absolute;top:7vh">The Fusion Engine</div>
+    <div class="tiny" id="fusionCap" style="position:absolute;bottom:9vh;animation:none;opacity:1;font-size:clamp(14px,1.8vw,24px);font-family:Fraunces;font-style:italic;letter-spacing:0;text-transform:none;color:#C9D4F2;max-width:1100px">One orchestrator · 23 modules · 7 phases — fused into a single living pipeline.</div>
+  </section>
+  <!-- 4 PILLARS -->
+  <section class="scene" id="s4">
+    <div class="kick">Four powers, united</div>
+    <div class="pillars">
+      <div class="pillar" style="--c:var(--red)"><div class="pn">01</div><div class="pt">Finds the cause</div><div class="pd">Formal causal inference — five-stage pipeline.</div></div>
+      <div class="pillar" style="--c:var(--cyan)"><div class="pn">02</div><div class="pt">Real experiments</div><div class="pd">Grounded in 88.9B CRISPR perturbations.</div></div>
+      <div class="pillar" style="--c:var(--blue)"><div class="pn">03</div><div class="pt">Won't hallucinate</div><div class="pd">A four-layer hallucination shield.</div></div>
+      <div class="pillar" style="--c:var(--gold)"><div class="pn">04</div><div class="pt">Built for the FDA</div><div class="pd">Mechanistic evidence · CDx · secure.</div></div>
+    </div>
+  </section>
+  <!-- 5 SCALE -->
+  <section class="scene" id="s5">
+    <div class="kick">The scale</div>
+    <div class="stats">
+      <div class="stat"><div class="v" data-to="23" data-suf="">0</div><div class="l">Modules</div></div>
+      <div class="stat"><div class="v" data-to="88.9" data-dec="1" data-suf="B">0</div><div class="l">Predictions</div></div>
+      <div class="stat"><div class="v" data-to="8.6" data-dec="1" data-suf="M">0</div><div class="l">Grounded facts</div></div>
+      <div class="stat"><div class="v" data-to="4" data-suf="M+">0</div><div class="l">Lines of code</div></div>
+      <div class="stat"><div class="v" data-to="60" data-suf="+">0</div><div class="l">Diseases</div></div>
+      <div class="stat"><div class="v" data-to="75" data-suf="">0</div><div class="l">Inventions</div></div>
+    </div>
+  </section>
+  <!-- 6 FUNNEL -->
+  <section class="scene" id="s6">
+    <div class="kick">Fusion → Convergence</div>
+    <div class="funnel">
+      <div class="bigstat"><div class="v" style="color:#8FA0C8"><span data-to="20000" data-comma="1">0</span></div><div class="l">candidate genes</div></div>
+      <div class="arrow">→</div>
+      <div class="bigstat"><div class="v glow accent">&lt; 10</div><div class="l">validated targets</div></div>
+    </div>
+    <div class="sub">Each one proven, scored with <span class="acc2">CCS</span> &amp; <span class="acc2">PSI</span>, and fully traceable.</div>
+  </section>
+  <!-- 7 MOAT -->
+  <section class="scene" id="s7">
+    <div class="kick">The moat</div>
+    <h1 class="big glow"><span class="acc4">4 / 4</span></h1>
+    <div class="sub">Across 100+ competitors, none score four out of four. <span class="accent">BiRAGAS stands alone.</span></div>
+  </section>
+  <!-- 8 ASK -->
+  <section class="scene" id="s8">
+    <div class="kick">The opportunity</div>
+    <div class="row">
+      <div class="bigstat"><div class="v accent"><span data-to="40" data-pre="$" data-suf="M">0</span></div><div class="l">Raise</div></div>
+      <div class="bigstat"><div class="v acc2"><span data-to="780" data-pre="$" data-suf="M">0</span></div><div class="l">EBITDA · Year 4</div></div>
+      <div class="bigstat"><div class="v acc3"><span data-to="1.8" data-dec="1" data-pre="$" data-suf="B">0</span></div><div class="l">EBITDA · Year 5</div></div>
+    </div>
+  </section>
+  <!-- 9 CLOSE -->
+  <section class="scene" id="s9">
+    <div class="kick">A new infrastructure</div>
+    <h1 class="mid glow">The agentic <span class="acc3">AI</span> era of<br>drug discovery has <span class="accent">begun.</span></h1>
+    <div class="tiny">BiRAGAS · Ayass Bioscience LLC · mayass@ayassbioscience.com</div>
+    <div class="foot-links">
+      <a href="https://mayasss-gif.github.io/BiRAGAS-Investor-Briefing/" target="_blank" rel="noopener">Full deck →</a>
+      <a href="https://mayasss-gif.github.io/BiRAGAS-Explainer/" target="_blank" rel="noopener">Explainer →</a>
+      <a href="https://mayasss-gif.github.io/BiRAGAS-Fusion/" target="_blank" rel="noopener">Fusion engine →</a>
+    </div>
+  </section>
+</div>
+
+<div class="brandtag">BiRAGAS · Confidential · The Fusion · MMXXVI</div>
+
+<div id="begin">
+  <div class="bt">BiRAGAS<span style="color:var(--red)">.</span></div>
+  <div class="bs">The Fusion — an animated briefing on the agentic AI era of drug discovery.</div>
+  <button id="beginBtn">▶ Begin presentation</button>
+  <div class="hint">~95 seconds · with narration · best with sound on</div>
+</div>
+
+<script>
+// ----- audio + scene meta -----
+const META=[{"n": 1, "dur": 4.54}, {"n": 2, "dur": 10.82}, {"n": 3, "dur": 7.58}, {"n": 4, "dur": 15.12}, {"n": 5, "dur": 11.04}, {"n": 6, "dur": 10.78}, {"n": 7, "dur": 8.9}, {"n": 8, "dur": 8.76}, {"n": 9, "dur": 9.53}, {"n": 10, "dur": 6.36}];
+const N=META.length, FUSION=3;
+const audios=META.map(m=>{const a=new Audio("audio/scene_"+String(m.n).padStart(2,"0")+".mp3");a.preload="auto";return a;});
+let cur=-1, timer=null, audioOn=true, sceneStart=0, fusionStart=0;
+const prog=document.getElementById("prog");
+
+function clearCounters(){document.querySelectorAll("[data-to]").forEach(e=>{e._raf&&cancelAnimationFrame(e._raf);});}
+function runCounters(sceneEl){
+  sceneEl.querySelectorAll("[data-to]").forEach(e=>{
+    const to=parseFloat(e.dataset.to),dec=+(e.dataset.dec||0),pre=e.dataset.pre||"",suf=e.dataset.suf||"",comma=e.dataset.comma;
+    const t0=performance.now(),D=1300;
+    const step=now=>{let p=Math.min(1,(now-t0)/D);p=1-Math.pow(1-p,3);let v=to*p;let s=dec?v.toFixed(dec):String(Math.round(v));if(comma)s=Number(s).toLocaleString("en-US");e.textContent=pre+s+suf;if(p<1)e._raf=requestAnimationFrame(step);};
+    e._raf=requestAnimationFrame(step);
+  });
+}
+
+function go(i){
+  clearTimeout(timer);
+  if(i>=N){ finish(); return; }
+  document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
+  const el=document.getElementById("s"+i); el.classList.add("active");
+  cur=i; sceneStart=performance.now();
+  if(i===FUSION) fusionStart=performance.now();
+  clearCounters(); runCounters(el);
+  prog.style.width=((i+1)/N*100)+"%";
+  // audio (best-effort) + deterministic advance via timer
+  audios.forEach(a=>{a.pause();});
+  const a=audios[i];
+  if(audioOn&&a){ try{a.currentTime=0;a.play().catch(()=>{});}catch(e){} }
+  const dur=(META[i].dur*1000)+ (i===0?700:600) + (i===FUSION?1200:0);
+  timer=setTimeout(()=>go(i+1), dur);
+}
+function finish(){
+  document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s9").classList.add("active");
+  document.getElementById("replay").style.display="block";
+  prog.style.width="100%";
+}
+function start(){
+  document.getElementById("begin").style.display="none";
+  document.getElementById("replay").style.display="none";
+  go(0);
+}
+document.getElementById("beginBtn").addEventListener("click",e=>{e.stopPropagation();start();});
+document.getElementById("begin").addEventListener("click",start);
+// nav: click/space/arrows skip
+document.addEventListener("keydown",e=>{ if(cur<0)return; if(e.key==="ArrowRight"||e.key===" "){go(cur+1);} else if(e.key==="ArrowLeft"){go(Math.max(0,cur-1));} });
+document.getElementById("stage").addEventListener("click",()=>{ if(cur>=0) go(cur+1); });
+
+// =================== CANVAS FX ===================
+const cv=document.getElementById("fx"), x=cv.getContext("2d");
+let W,H,DPR;
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener("resize",resize);resize();
+// ambient particles
+const P=[];for(let i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*0.0006,vy:(Math.random()-.5)*0.0006,r:Math.random()*1.6+0.6});
+// fusion graph data
+const PH=[
+ {n:"Foundation",c:"#E63946",m:["DAGBuilder","MRValidator"]},
+ {n:"Importance",c:"#FFD466",m:["CentralityCalculator","TargetScorer"]},
+ {n:"Causal Calculus",c:"#4C8DFF",m:["CausalityTester","DirectionalityTester","ConfoundingChecker","CounterfactualSimulator","DAGPropagationEngine"]},
+ {n:"Perturbation",c:"#19C3B2",m:["ResistanceMechanismIdentifier","CompensationPathwayAnalyzer"]},
+ {n:"Pharma",c:"#A78BFA",m:["TargetRanker","DruggabilityScorer","EfficacyPredictor","SafetyAssessor","CombinationAnalyzer"]},
+ {n:"Stratify",c:"#46D17F",m:["CohortStratifier","DAGComparator","ConservedMotifsIdentifier"]},
+ {n:"Inspection",c:"#FF8A4C",m:["EvidenceInspector","GapAnalyzer","LLMArbitrator","ResponseFormatter"]},
+];
+let MODS=[];{const tot=PH.reduce((a,p)=>a+p.m.length,0);const gap=0.045,us=1-gap*PH.length;let acc=-0.25;
+ PH.forEach((ph,pi)=>{const span=us*(ph.m.length/tot);ph.m.forEach((mm,mi)=>{const f=acc+span*((mi+0.5)/ph.m.length);const ang=f*Math.PI*2-Math.PI/2;MODS.push({k:mm,phase:pi,color:ph.c,ang});});acc+=span+gap;});}
+let fparts=[];
+function hexA(c,a){return c+Math.round(a*255).toString(16).padStart(2,"0");}
+
+function frame(now){
+  x.clearRect(0,0,W,H);
+  // bg gradient
+  const g=x.createRadialGradient(W/2,H*0.46,0,W/2,H*0.46,Math.max(W,H)*0.7);
+  g.addColorStop(0,"#0C1330");g.addColorStop(1,"#05070F");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const heroOn = cur===FUSION;
+  const amb = heroOn?0.25:1; // dim ambient during hero
+  // ambient particle network
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;}
+  x.globalAlpha=0.5*amb;
+  for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j];const dx=(a.x-b.x)*W,dy=(a.y-b.y)*H;const d=Math.hypot(dx,dy);if(d<150){x.strokeStyle="rgba(90,120,200,"+(0.10*(1-d/150))+")";x.lineWidth=1;x.beginPath();x.moveTo(a.x*W,a.y*H);x.lineTo(b.x*W,b.y*H);x.stroke();}}}
+  x.fillStyle="rgba(140,170,230,0.5)";for(const p of P){x.globalAlpha=0.5*amb;x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill();}
+  x.globalAlpha=1;
+
+  if(heroOn) drawFusion(now);
+  requestAnimationFrame(frame);
+}
+
+function drawFusion(now){
+  const t=(now-fusionStart)/1000;
+  const CX=W/2, CY=H*0.46, R=Math.min(W,H)*0.30;
+  const intro=Math.min(1,t/0.8);
+  // phase sweep 0.8..12.0s, converge 12..14
+  const sweep0=0.8, sweep1=12.0, conv1=14.5;
+  let activeP=-1, plocal=0;
+  if(t>=sweep0&&t<sweep1){const sp=(t-sweep0)/(sweep1-sweep0);activeP=Math.floor(sp*PH.length);plocal=(sp*PH.length)%1;}
+  const converging=t>=sweep1;
+  const pos=m=>[CX+Math.cos(m.ang)*R,CY+Math.sin(m.ang)*R];
+  const actOf=m=>{if(m.phase<activeP||converging)return 1;if(m.phase===activeP)return Math.min(1,plocal*1.6);return 0;};
+  // spokes
+  MODS.forEach(m=>{const a=actOf(m);const[px,py]=pos(m);x.strokeStyle="rgba(150,170,220,"+(0.05+0.22*a)+")";x.lineWidth=1+1.6*a;x.beginPath();x.moveTo(CX,CY);x.lineTo(px,py);x.stroke();});
+  // sequential arcs
+  for(let p=0;p<PH.length-1;p++){const A=MODS.filter(m=>m.phase===p),B=MODS.filter(m=>m.phase===p+1);A.forEach((m,idx)=>{const tg=B[idx%B.length];const on=(actOf(m)>0.4&&(tg.phase<=activeP||converging))?1:0;const[ax,ay]=pos(m),[bx,by]=pos(tg);const mx=(ax+bx)/2-(by-ay)*0.18,my=(ay+by)/2+(bx-ax)*0.18;x.strokeStyle="rgba(180,200,255,"+(0.04+0.18*on)+")";x.lineWidth=1.2;x.beginPath();x.moveTo(ax,ay);x.quadraticCurveTo(mx,my,bx,by);x.stroke();});}
+  // particles
+  if(activeP>=0){MODS.filter(m=>m.phase===activeP).forEach(m=>{if(Math.random()<0.5){const[px,py]=pos(m);fparts.push({ax:CX,ay:CY,bx:px,by:py,c:m.color,t:0,sp:0.03});}});}
+  if(converging&&Math.random()<0.9){const m=MODS[Math.floor(Math.random()*MODS.length)];const[px,py]=pos(m);fparts.push({ax:px,ay:py,bx:CX,by:CY,c:"#FFE08A",t:0,sp:0.035});}
+  fparts=fparts.filter(p=>p.t<1);
+  fparts.forEach(p=>{p.t+=p.sp;const px=p.ax+(p.bx-p.ax)*p.t,py=p.ay+(p.by-p.ay)*p.t;x.fillStyle=p.c;x.globalAlpha=Math.sin(p.t*Math.PI);x.beginPath();x.arc(px,py,3,0,7);x.fill();x.globalAlpha=1;});
+  // nodes
+  MODS.forEach(m=>{const a=actOf(m);const[px,py]=pos(m);if(a>0){const gg=x.createRadialGradient(px,py,0,px,py,30);gg.addColorStop(0,hexA(m.color,0.8));gg.addColorStop(1,hexA(m.color,0));x.globalAlpha=0.5*a;x.fillStyle=gg;x.beginPath();x.arc(px,py,30,0,7);x.fill();x.globalAlpha=1;}
+    x.fillStyle=a>0?m.color:"rgba(120,135,170,0.45)";x.beginPath();x.arc(px,py,(7+5*a),0,7);x.fill();x.strokeStyle="rgba(255,255,255,"+(0.2+0.5*a)+")";x.lineWidth=1.3;x.stroke();
+    // label
+    x.save();x.translate(px,py);let ang=m.ang,flip=Math.cos(ang)<0;x.rotate(ang+(flip?Math.PI:0));x.textAlign=flip?"right":"left";x.textBaseline="middle";x.font='12px "DM Mono",monospace';x.fillStyle="rgba(234,240,255,"+(0.4+0.6*a)+")";x.fillText(m.k,(flip?-1:1)*(13+5*a),0);x.restore();});
+  // self-corrector ring
+  if(activeP>=0&&plocal<0.5){const rad=60+plocal*Math.max(W,H)*0.4;x.strokeStyle="rgba(255,224,138,"+(0.22*(1-plocal*2))+")";x.lineWidth=2;x.beginPath();x.arc(CX,CY,rad,0,7);x.stroke();}
+  // core
+  const pulse=1+0.06*Math.sin(t*2.6);
+  const cg=x.createRadialGradient(CX,CY,0,CX,CY,110);cg.addColorStop(0,"rgba(230,57,70,0.55)");cg.addColorStop(0.5,"rgba(230,57,70,0.12)");cg.addColorStop(1,"rgba(230,57,70,0)");x.globalAlpha=intro;x.fillStyle=cg;x.beginPath();x.arc(CX,CY,110,0,7);x.fill();x.globalAlpha=1;
+  x.fillStyle="#0B1024";x.strokeStyle="#E63946";x.lineWidth=2.5;x.beginPath();x.arc(CX,CY,52*pulse,0,7);x.fill();x.stroke();
+  x.fillStyle="#EAF0FF";x.textAlign="center";x.textBaseline="middle";x.font='700 16px "DM Mono",monospace';x.fillText("MASTER",CX,CY-9);x.fillText("ORCHESTRATOR",CX,CY+9);
+  // convergence output
+  if(converging){const o=Math.min(1,(t-sweep1)/1.2);x.globalAlpha=o;x.fillStyle="#FFE08A";x.font='italic 700 '+Math.round(Math.min(W*0.03,40))+'px "Fraunces",serif';x.fillText("< 10 VALIDATED TARGETS",CX,CY+R+70);x.globalAlpha=1;}
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
